@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strata · Repository report</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f9;color:#192338;font:15px system-ui}
+main{max-width:1080px;margin:auto;padding:38px 5%}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{font-size:13px;font-weight:650}header span{color:#52637c;font-weight:400}
+b.logo{display:inline-block;vertical-align:middle;background:repeating-linear-gradient(0deg,#4064ed 0 5px,transparent 5px 8px);transform:skew(-25deg);width:26px;height:22px;margin-right:10px}
+h1{font-size:clamp(32px,5vw,52px);letter-spacing:-.05em;margin:44px 0 20px}
+section{background:white;border:1px solid #e2e6ee;border-radius:18px;padding:22px;margin:16px 0}
+#numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+strong{font-size:30px;display:block;letter-spacing:-1px}
+small,p{color:#56647e;font-size:13px;line-height:1.55}p{margin:8px 0}
+#test{background:#172546;color:white;border:0}#test p{color:#c8d6fb}
+.line{justify-content:start;margin-top:12px;font-size:13px}.line span{width:94px}
+i{flex:1;background:#ffffff20;border-radius:5px;overflow:hidden}i b{display:block;height:9px;background:#8eb1ff}
+.line:last-child i b{background:#a6afc6}nav{flex-wrap:wrap}
+button,input{font:inherit;border:1px solid #dce2ed;background:white;color:inherit;border-radius:10px;padding:9px 12px;max-width:100%}
+button{cursor:pointer}button[aria-pressed=true]{background:#254fcf;color:white}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}
+td,th{padding:14px 8px;border-bottom:1px solid #eaeef4}
+th{color:#50607a;font-size:12px}td:first-child,th:first-child{text-align:left}
+td:first-child{font:13px monospace;overflow-wrap:anywhere;min-width:138px}
+#grid{overflow:auto}#note{margin:18px 0 4px}
+@media(max-width:600px){#numbers{grid-template-columns:1fr 1fr}section{padding:15px}td,th{padding:12px 5px;font-size:12px}input{width:100%}}
+</style>
+<main><header><div><b class="logo"></b>STRATA</div><span id="label">Local Git report</span></header>
+<h1>Change patterns</h1><section id="numbers"></section>
+<section id="test" hidden></section><section id="suggestions" hidden></section>
+<section><nav><div><button id="files">Hotspots</button> <button id="pairs">Co-changes</button></div>
+<input type="search" placeholder="Filter by path" aria-label="Filter by path" id="query"></nav>
+<p id="note"></p><div id="grid"><table></table></div><p id="count"></p></section><p id="foot"></p></main>
+<script>
+const d={"commits": 76, "excluded": 0, "files": 15, "pairs": 27, "rows": [{"path": "docs/changelog.md", "touches": 31, "churn": 31, "binary": 0, "authors": 3, "share": 0.3871}, {"path": "src/feed.py", "touches": 17, "churn": 17, "binary": 0, "authors": 3, "share": 0.4118}, {"path": "src/shared.py", "touches": 15, "churn": 15, "binary": 0, "authors": 3, "share": 0.5333}, {"path": "src/search.py", "touches": 14, "churn": 14, "binary": 0, "authors": 3, "share": 0.5}, {"path": "src/auth.py", "touches": 13, "churn": 13, "binary": 0, "authors": 3, "share": 0.4615}, {"path": "tests/test_feed.py", "touches": 13, "churn": 13, "binary": 0, "authors": 3, "share": 0.3846}, {"path": "tests/test_search.py", "touches": 13, "churn": 13, "binary": 0, "authors": 3, "share": 0.4615}, {"path": "src/sync.py", "touches": 12, "churn": 12, "binary": 0, "authors": 3, "share": 0.5833}, {"path": "tests/test_sync.py", "touches": 12, "churn": 12, "binary": 0, "authors": 3, "share": 0.5833}, {"path": "src/chat.py", "touches": 11, "churn": 11, "binary": 0, "authors": 3, "share": 0.6364}, {"path": "tests/test_auth.py", "touches": 11, "churn": 11, "binary": 0, "authors": 3, "share": 0.4545}, {"path": "tests/test_chat.py", "touches": 11, "churn": 11, "binary": 0, "authors": 3, "share": 0.6364}, {"path": "docs/notes.md", "touches": 9, "churn": 9, "binary": 0, "authors": 3, "share": 0.5556}, {"path": "src/billing.py", "touches": 9, "churn": 9, "binary": 0, "authors": 3, "share": 0.4444}, {"path": "tests/test_billing.py", "touches": 9, "churn": 9, "binary": 0, "authors": 3, "share": 0.4444}], "links": [{"a": "src/sync.py", "b": "tests/test_sync.py", "n": 12, "score": 1.0}, {"a": "src/chat.py", "b": "tests/test_chat.py", "n": 11, "score": 1.0}, {"a": "src/billing.py", "b": "tests/test_billing.py", "n": 9, "score": 1.0}, {"a": "src/search.py", "b": "tests/test_search.py", "n": 13, "score": 0.92857}, {"a": "src/auth.py", "b": "tests/test_auth.py", "n": 11, "score": 0.84615}, {"a": "src/feed.py", "b": "tests/test_feed.py", "n": 13, "score": 0.76471}, {"a": "src/shared.py", "b": "tests/test_search.py", "n": 5, "score": 0.21739}, {"a": "src/search.py", "b": "src/shared.py", "n": 5, "score": 0.20833}, {"a": "docs/changelog.md", "b": "tests/test_auth.py", "n": 7, "score": 0.2}, {"a": "docs/changelog.md", "b": "src/auth.py", "n": 7, "score": 0.18919}, {"a": "docs/notes.md", "b": "src/feed.py", "n": 4, "score": 0.18182}, {"a": "src/chat.py", "b": "src/shared.py", "n": 4, "score": 0.18182}, {"a": "src/shared.py", "b": "tests/test_chat.py", "n": 4, "score": 0.18182}, {"a": "src/shared.py", "b": "tests/test_feed.py", "n": 4, "score": 0.16667}, {"a": "docs/changelog.md", "b": "tests/test_feed.py", "n": 6, "score": 0.15789}, {"a": "docs/notes.md", "b": "src/auth.py", "n": 3, "score": 0.15789}, {"a": "docs/changelog.md", "b": "src/feed.py", "n": 6, "score": 0.14286}, {"a": "docs/changelog.md", "b": "src/billing.py", "n": 5, "score": 0.14286}, {"a": "docs/changelog.md", "b": "tests/test_billing.py", "n": 5, "score": 0.14286}, {"a": "src/feed.py", "b": "src/shared.py", "n": 4, "score": 0.14286}, {"a": "docs/changelog.md", "b": "tests/test_search.py", "n": 5, "score": 0.12821}, {"a": "docs/changelog.md", "b": "src/search.py", "n": 5, "score": 0.125}, {"a": "docs/changelog.md", "b": "src/shared.py", "n": 5, "score": 0.12195}, {"a": "docs/changelog.md", "b": "src/chat.py", "n": 4, "score": 0.10526}, {"a": "docs/changelog.md", "b": "tests/test_chat.py", "n": 4, "score": 0.10526}, {"a": "docs/changelog.md", "b": "src/sync.py", "n": 4, "score": 0.10256}, {"a": "docs/changelog.md", "b": "tests/test_sync.py", "n": 4, "score": 0.10256}], "cap": 40, "minimum": 2, "test": {"held": 20, "evaluated": 20, "trials": 54, "hits": 49, "baseline": 21}, "suggested": ["tests/test_chat.py", "src/shared.py", "docs/changelog.md"], "demo": true};
+const get=id=>document.getElementById(id);
+function add(el,tag,txt){const node=document.createElement(tag);node.textContent=txt;el.append(node);return node}
+const pct=n=>(100*n).toFixed(1)+'%';
+if(d.demo)get('label').textContent='Synthetic demo · Local Git report';
+for(const [title,key] of [['Training commits','commits'],['Paths','files'],['File pairs','pairs'],['Large commits','excluded']]){
+ const el=add(get('numbers'),'div','');add(el,'small',title);add(el,'strong',d[key].toLocaleString())
+}
+if(d.test){
+ const t=d.test,e=get('test');e.hidden=false;
+ add(e,'b','Can we predict a missing file?');
+ add(e,'p',t.trials+' hidden paths across '+t.evaluated+' eligible commits out of '+t.held+' held out. Each bar shows the top-5 hit rate.');
+ if(t.trials)for(const [label,v] of [['Co-change',t.hits],['Most edited',t.baseline]]){
+ const line=add(e,'div','');line.className='line';add(line,'span',label);
+ add(add(line,'i',''),'b','').style.width=pct(v/t.trials);add(line,'b',pct(v/t.trials))}
+}
+if(d.suggested){const e=get('suggestions');e.hidden=false;add(e,'b','Review next');add(e,'p',d.suggested.join(' · ')||'No qualifying neighbors')}
+let pairs=false;
+function draw(){
+ const table=document.querySelector('table');table.replaceChildren();
+ get('files').setAttribute('aria-pressed',!pairs);get('pairs').setAttribute('aria-pressed',pairs);
+ get('note').textContent=pairs?'Jaccard similarity measures how often two files change together relative to either changing.':'Churn counts added and removed lines. Top share is the largest fraction of touches by one author name.';
+ const line=add(table,'tr','');
+ for(const h of pairs?['File pair','Together','Similarity']:['File','Touches','Churn','Authors','Top share'])add(line,'th',h);
+ let n=0;
+ for(const r of pairs?d.links:d.rows){
+ const path=pairs?r.a+' ↔ '+r.b:r.path;
+ if(!path.toLowerCase().includes(get('query').value.toLowerCase()))continue;
+ n++;const tr=add(table,'tr','');
+ for(const v of pairs?[path,r.n,pct(r.score)]:[path,r.touches,r.churn,r.authors,pct(r.share)])add(tr,'td',v)
+ }
+ get('count').textContent=n+' shown from '+(pairs?d.links:d.rows).length+' exported rows';
+}
+get('foot').textContent='Pairs require '+d.minimum+' shared commits. Changes touching more than '+d.cap+' paths are excluded from pair analysis. Merge commits are omitted.';
+get('files').onclick=()=>{pairs=false;draw()};get('pairs').onclick=()=>{pairs=true;draw()};get('query').oninput=draw;draw()
+</script></html>
